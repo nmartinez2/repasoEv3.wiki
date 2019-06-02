@@ -16,3 +16,9 @@ Welcome to the repasoEv3 wiki!
 
 [[DiccionarioObj]]
 ***
+***
+[[Polimorph]]
+***
+[[Wrapper]]
+***
+[[Param]]
