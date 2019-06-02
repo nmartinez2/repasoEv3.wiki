@@ -66,6 +66,7 @@ public abstract class Empleado implements java.io.Serializable {
 	antig+" años y sueldo "+calcularSueldo()+" euros.");
 	}
 }
+
 //Directivo
 package ej2;
 
@@ -140,23 +141,22 @@ public class Personal {
 			System.out.println("Introduzca su opción");
 			opt = in.nextInt();
 			
-			Directivo d = null;
-			Administrativo a = null;
-			Tecnico t = null;
 			switch (opt) {
 			case 1:
 				System.out.println("Nombre");
 				String nom = in.next();
 				System.out.println("Antigüedad");
 				int ant = in.nextInt();
-				 d = new Directivo(nom, ant);
+				Directivo d = new Directivo(nom, ant);
 				personal.add(d);
+				guardar(personal);
 			break;
 			case 2:
 				System.out.println("Nombre");
 				nom = in.next();
-				 a = new Administrativo(nom);
+				Administrativo a = new Administrativo(nom);
 				personal.add(a);
+				guardar(personal);
 			break;
 			case 3:
 				System.out.println("Nombre");
@@ -165,22 +165,72 @@ public class Personal {
 				char c = in.next().charAt(0);
 				System.out.println("Antigüedad");
 				ant = in.nextInt();
-				 t = new Tecnico(nom, c, ant);
+				Tecnico t = new Tecnico(nom, c, ant);
 				personal.add(t);
+				guardar(personal);
 			break;	
 			case 4:
-				d.calcularSueldo();
-				a.calcularSueldo();
-				t.calcularSueldo();
+				for (int i=0; i<personal.size();i++) {
+					personal.get(i).imprimirInformacion();
+				}
 			break;
 			case 5:
-				d.imprimirInformacion();
-				a.imprimirInformacion();
-				t.imprimirInformacion();
+				float sueldoD = 0, sueldoA = 0, sueldoT = 0, sueldoTot = 0, per1=0, per2=0, per3=0;
+				for (int i=0; i<personal.size();i++) {
+					if(personal.get(i).getCat().equals("Directivo")) {
+						sueldoD += personal.get(i).calcularSueldo(); 
+					} else if (personal.get(i).getCat().equals("Administrativo")) {
+						sueldoA += personal.get(i).calcularSueldo(); 
+					} else {
+						sueldoT += personal.get(i).calcularSueldo(); 
+					}
+				}
+				sueldoTot = sueldoD+sueldoA+sueldoT;
+				per1 = sueldoD*100/sueldoTot;
+				per2 = sueldoA*100/sueldoTot;
+				per3 = sueldoT*100/sueldoTot;
+				System.out.println("Directivos: "+sueldoD+" euros "+per1+"%");
+				try {
+					FileOutputStream fos = new FileOutputStream("sueldo.dat");
+					DataOutputStream dos = new DataOutputStream(fos);
+					FileWriter fw = new FileWriter("sueldo.html");
+
+					while(true) {
+						//DIR
+						dos.writeUTF("Directivos");
+						dos.writeFloat(sueldoD);
+						dos.writeFloat(per1);
+						
+						fw.write("Directivos");
+						fw.write((int) sueldoD);
+						fw.write((int) per1);
+					}
+				} catch (FileNotFoundException fnf) {
+		            fnf.printStackTrace();
+		        } catch (IOException e) {
+		            e.printStackTrace();
+		        }
+				guardar(personal);
 			break;
 			}
 		} while (opt!=0);
 	}
+	
+	public static void guardar(ArrayList <Empleado> personal) {
+		try {
+			FileOutputStream fos = new FileOutputStream("personal.obj");
+			ObjectOutputStream oos = new ObjectOutputStream(fos);  
+
+			for (int i=0; i<personal.size(); i++) {
+				oos.writeObject(personal.get(i));
+			}
+			oos.close();
+			fos.close();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+	
 	
 	public static void leer(ArrayList <Empleado> personal) {
 		try {
