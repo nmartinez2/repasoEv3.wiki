@@ -1,7 +1,7 @@
 Welcome to the repasoEv3 wiki!
 ***
-[FusionTXT]
+[[FusionTXT]]
 
-[FusionDAT]
+[[FusionDAT]]
 
-[FusionObj]
+[[FusionObj]]
