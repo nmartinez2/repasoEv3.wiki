@@ -11,3 +11,8 @@ Welcome to the repasoEv3 wiki!
 [[Empleado]]
 ***
 [[DivideByZeroExcept]]
+***
+[[DiccionarioTXT]]
+
+[[DiccionarioObj]]
+***
