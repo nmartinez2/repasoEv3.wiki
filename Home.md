@@ -20,6 +20,8 @@ Welcome to the repasoEv3 wiki!
 ***
 [[addObjF]]
 ***
+[[RandomFile]]
+***
 ***
 [[Polimorph]]
 ***
