@@ -1,7 +1,8 @@
 Welcome to the repasoEv3 wiki!
 ***
 [[FusionTXT]]
-
 [[FusionDAT]]
-
 [[FusionObj]]
+
+[[Disco]]
+[[Empleado]]
